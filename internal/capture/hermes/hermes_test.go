@@ -10,7 +10,7 @@ import (
 
 var baseTS = float64(time.Date(2026, 1, 2, 3, 4, 5, 0, time.UTC).Unix())
 
-func makeDB(t *testing.T) string {
+func makeDB(t testing.TB) string {
 	t.Helper()
 	path := filepath.Join(t.TempDir(), "state.db")
 	db, err := sql.Open("sqlite", "file:"+path)
